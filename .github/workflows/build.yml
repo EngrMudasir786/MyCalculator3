@@ -22,7 +22,7 @@ jobs:
       - name: Unzip project
         run: |
           mkdir proj
-          unzip -q MyCalculator.zip -d proj
+          unzip -q "$(ls *.zip | head -1)" -d proj
           DIR=$(dirname "$(find proj -name settings.gradle | head -1)")
           echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
 
